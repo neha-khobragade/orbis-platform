@@ -19,8 +19,18 @@ jobs:
           echo "Commit:     $GITHUB_SHA"
           echo "Started by: $GITHUB_ACTOR"
 
-      - name: Check out the code
-        uses: actions/checkout@v4
+      - name: Print current date
+        run: date
 
-      - name: List the files
+      - name: List the files without checkout
         run: ls -la
+
+      - name: Force failure
+        run: exit 1
+
+      - name: This step gets skipped
+        run: echo "He disnar nahi"
+
+      - name: Always run cleanup/check
+        if: always()
+        run: echo "Aadhi fail zalela asla tari mi chalen!"
